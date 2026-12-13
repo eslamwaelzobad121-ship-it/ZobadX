@@ -1,0 +1,104 @@
+:root {
+  --butter: #fff; --butter-soft: #0d0d0d; --cream: #000; --ink: #fff; --muted: #a6a6a6;
+  --line: #2e2e2e; --rec: #fff; --font: "Cairo", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--font); background: var(--cream); color: var(--ink); font-size: 1.05rem; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 320px 1fr; height: 100%; }
+
+/* Sidebar */
+.side { background: var(--butter-soft); border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.brand { padding: 1.25rem 1.25rem .5rem; }
+.brand h1 { margin: 0; font: 800 2.2rem/1 var(--font); direction: ltr; text-align: right; letter-spacing: -.02em; }
+.brand h1 span { background: var(--butter); padding: 0 .35rem; border-radius: 8px; margin-inline-start: 2px; }
+.brand p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+.tools { padding: .75rem 1.25rem; display: grid; gap: .6rem; }
+.tools input { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: .6rem .8rem; }
+.primary { background: var(--ink); color: var(--butter); border: 0; border-radius: 10px; padding: .7rem 1rem; font-weight: 700; }
+.list { list-style: none; margin: 0; padding: 0 .75rem 1rem; overflow-y: auto; flex: 1; }
+.list li button {
+  width: 100%; text-align: start; background: transparent; border: 0; border-radius: 10px; padding: .7rem .8rem; margin-bottom: 2px;
+}
+.list li button:hover { background: #fff; }
+.list li.on button { background: var(--butter); }
+.list b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list small { color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.empty { color: var(--muted); padding: 1rem; text-align: center; }
+
+/* Editor */
+.editor { display: flex; flex-direction: column; padding: 1rem clamp(1rem, 4vw, 2.5rem); min-height: 0; gap: .6rem; }
+.topbar { display: flex; align-items: center; gap: .5rem; }
+.saved { margin-inline-end: auto; color: var(--muted); font-size: .9rem; }
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; }
+.ghost:hover { background: var(--butter-soft); }
+.danger.sure { background: var(--rec); border-color: var(--rec); color: #fff; }
+.only-mobile { display: none; }
+.title { border: 0; background: transparent; font: 800 1.8rem/1.2 var(--font); padding: .3rem 0; border-bottom: 2px solid var(--line); }
+.title:focus { outline: 0; border-color: var(--butter); }
+.body { flex: 1; min-height: 160px; resize: none; border: 0; background: transparent; line-height: 1.9; font-size: 1.15rem; padding: .5rem 0; }
+.body:focus { outline: 0; }
+
+/* Voice */
+.voice { background: var(--butter-soft); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; }
+.live { margin: 0 0 .6rem; min-height: 1.6em; color: var(--muted); font-style: italic; }
+.voice-row { display: flex; gap: .75rem; align-items: center; }
+.voice select { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .55rem .9rem; }
+.mic {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: .6rem;
+  background: var(--butter); border: 2px solid var(--ink); border-radius: 999px; padding: .7rem 1rem; font-weight: 800; font-size: 1.1rem;
+}
+.mic-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.mic[aria-pressed="true"] { background: var(--rec); border-color: var(--rec); color: #fff; }
+.mic[aria-pressed="true"] .mic-dot { background: #fff; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.5); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .mic-dot { animation: none !important; } }
+.hint { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
+.hint:empty { display: none; }
+
+/* Audio clips */
+.clips { max-height: 190px; overflow-y: auto; }
+.clips h2 { margin: 0 0 .4rem; font-size: .95rem; color: var(--muted); }
+.clips:has(#clips:empty) { display: none; }
+#clips { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+#clips li { display: flex; align-items: center; gap: .5rem; background: var(--butter-soft); border: 1px solid var(--line); border-radius: 12px; padding: .4rem .6rem; }
+#clips audio { flex: 1; min-width: 0; height: 36px; }
+#clips small { color: var(--muted); white-space: nowrap; }
+#clips .ghost { padding: .25rem .7rem; font-size: .85rem; }
+.rec { flex: 1; display: flex; align-items: center; justify-content: center; gap: .6rem; margin-top: .6rem;
+  background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: .6rem 1rem; font-weight: 800; }
+.rec[aria-pressed="true"] { background: var(--rec); border-color: var(--rec); color: #fff; }
+.rec[aria-pressed="true"] .mic-dot { background: #fff; animation: pulse 1s infinite; }
+
+/* Mobile: list OR editor */
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .editor { display: none; }
+  .app.editing .side { display: none; }
+  .app.editing .editor { display: flex; }
+  .only-mobile { display: inline-block; }
+}
+
+/* Black and white theme overrides */
+.brand h1 span { color: #000; }
+.tools input, .voice select { background: #000; color: #fff; border-color: #444; }
+.tools input::placeholder, .title::placeholder, .body::placeholder { color: #777; }
+.primary { background: #fff; color: #000; }
+.list li button:hover { background: #1a1a1a; }
+.list li.on button { background: #fff; color: #000; }
+.list li.on small { color: #333; }
+.danger.sure { background: #fff; color: #000; border-color: #fff; }
+.mic { background: #fff; color: #000; border-color: #fff; }
+.mic .mic-dot { background: #000; }
+.mic[aria-pressed="true"] { background: #000; color: #fff; border-color: #fff; }
+.mic[aria-pressed="true"] .mic-dot { background: #fff; }
+.rec { background: #000; color: #fff; border-color: #fff; }
+.rec .mic-dot { background: #fff; }
+.rec[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+.rec[aria-pressed="true"] .mic-dot { background: #000; }
+:focus-visible { outline-color: #fff; }

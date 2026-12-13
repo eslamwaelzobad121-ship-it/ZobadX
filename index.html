@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>ZobadX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <aside class="side">
+    <header class="brand">
+      <h1>Zobad<span>X</span></h1>
+      <p>ملاحظاتك بصوتك</p>
+    </header>
+    <div class="tools">
+      <button id="newBtn" class="primary" type="button">+ ملاحظة جديدة</button>
+      <input id="search" type="search" placeholder="ابحث في ملاحظاتك" aria-label="بحث">
+    </div>
+    <ul id="list" class="list"></ul>
+  </aside>
+
+  <main class="editor" id="editor">
+    <div class="topbar">
+      <button id="backBtn" class="ghost only-mobile" type="button">← الملاحظات</button>
+      <span id="saved" class="saved" role="status">جاهز</span>
+      <button id="exportBtn" class="ghost" type="button">تحميل .txt</button>
+      <button id="delBtn" class="ghost danger" type="button">حذف</button>
+    </div>
+
+    <input id="title" class="title" dir="auto" placeholder="العنوان" aria-label="العنوان">
+    <textarea id="body" class="body" dir="auto" placeholder="اكتب هنا، أو دوس على الميكروفون وكلّم..." aria-label="نص الملاحظة"></textarea>
+
+    <div class="clips">
+      <h2>التسجيلات الصوتية</h2>
+      <ul id="clips"></ul>
+    </div>
+
+    <div class="voice">
+      <p id="live" class="live" dir="auto" aria-live="polite"></p>
+      <div class="voice-row">
+        <select id="lang" aria-label="لغة الكلام">
+          <option value="ar-EG">عربي (مصر)</option>
+          <option value="en-US">English</option>
+        </select>
+        <button id="mic" class="mic" type="button" aria-pressed="false">
+          <span class="mic-dot"></span><span id="micText">ابدأ التسجيل</span>
+        </button>
+      </div>
+      <div class="voice-row">
+        <button id="recBtn" class="rec" type="button" aria-pressed="false">
+          <span class="mic-dot"></span><span id="recText">سجّل ملف صوتي</span>
+        </button>
+      </div>
+      <p id="support" class="hint"></p>
+    </div>
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
